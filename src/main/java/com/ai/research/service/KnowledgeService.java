@@ -520,7 +520,7 @@ public class KnowledgeService {
         }
 
         // Spring AI generates embeddings and stores the chunks.
-        vectorStore.add(chunks);
+//        vectorStore.add(chunks);
 
         return chunks;
     }
