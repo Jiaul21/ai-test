@@ -55,7 +55,7 @@
 			<artifactId>spring-ai-starter-model-openai</artifactId>
 		</dependency>
 
-		<!-- Dynamic tool discovery -->
+		<!-- Dynamic tool discovery by keyword search -->
 		<dependency>
 			<groupId>org.springframework.ai</groupId>
 			<artifactId>spring-ai-starter-tool-search-advisor</artifactId>
@@ -71,6 +71,12 @@
 		<dependency>
 			<groupId>org.springframework.ai</groupId>
 			<artifactId>spring-ai-vector-store-advisor</artifactId>
+		</dependency>
+
+		<!-- Session Advisor for Conversation Memory-->
+		<dependency>
+			<groupId>org.springframework.ai</groupId>
+			<artifactId>spring-ai-session-advisor</artifactId>
 		</dependency>
 
 		
