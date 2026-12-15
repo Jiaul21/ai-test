@@ -2,22 +2,38 @@ package com.ai.research.config;
 
 import com.ai.research.tools.OrderTools;
 import com.ai.research.tools.ProductTools;
+import lombok.RequiredArgsConstructor;
 import org.springframework.ai.chat.client.ChatClient;
+import org.springframework.ai.chat.client.advisor.vectorstore.QuestionAnswerAdvisor;
+import org.springframework.ai.session.SessionService;
+import org.springframework.ai.session.advisor.SessionAdvisors;
+import org.springframework.ai.vectorstore.SearchRequest;
+import org.springframework.ai.vectorstore.VectorStore;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
 
 @Configuration
+@RequiredArgsConstructor
 public class AiConfig {
 
+    private final OrderTools orderTools;
+    private final ProductTools productTools;
+    private final ChatClient.Builder builder;
+    private final VectorStore vectorStore;
+    private final SessionService sessionService;
+
     @Bean
-    ChatClient chatClient(
-            ChatClient.Builder builder,
-            ProductTools productTools,
-            OrderTools orderTools) {
+    ChatClient chatClient() {
+        QuestionAnswerAdvisor ragAdvisor =
+                QuestionAnswerAdvisor.builder(vectorStore)
+                        .searchRequest(SearchRequest.builder()
+                                .topK(5)
+                                .similarityThreshold(0.55)
+                                .build()
+                        ).build();
 
         return builder
-
                 .defaultSystem("""
                         You are a helpful chat assistant for an online shop.
                         
@@ -39,6 +55,10 @@ public class AiConfig {
                         
                         Keep responses clear and concise.
                         """)
+                .defaultAdvisors(
+                        SessionAdvisors.builder(sessionService).build()
+                )
+                .defaultAdvisors(ragAdvisor)
                 .defaultTools(
                         productTools,
                         orderTools

@@ -5,6 +5,7 @@ import com.ai.research.tools.OrderTools;
 import com.ai.research.tools.ProductTools;
 import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.ai.chat.client.advisor.api.MemoryAdvisor;
+import org.springframework.ai.session.advisor.SessionAdvisors;
 import org.springframework.stereotype.Service;
 
 import java.util.UUID;
@@ -24,10 +25,9 @@ public class AiChatService {
 
         return new ChatResponse(chatClient.prompt()
                 .user(question)
-                .advisors(a -> a.param(
-                        MemoryAdvisor.CONVERSATION_ID,
-                        newConversationId
-                ))
+                .advisors(
+                        SessionAdvisors.session(newConversationId)
+                )
                 .call()
                 .content(),newConversationId);
     }
