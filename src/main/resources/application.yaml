@@ -17,7 +17,7 @@ spring:
 
       # Embedding model: Nomic Embed Text
       embedding:
-        base-url: http://localhost:8076/v1
+        base-url: http://localhost:8076
         api-key: local-key
         options:
           model: local-embedding-model

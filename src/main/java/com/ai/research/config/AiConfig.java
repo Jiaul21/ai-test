@@ -5,6 +5,8 @@ import com.ai.research.tools.ProductTools;
 import lombok.RequiredArgsConstructor;
 import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.ai.chat.client.advisor.vectorstore.QuestionAnswerAdvisor;
+import org.springframework.ai.session.DefaultSessionService;
+import org.springframework.ai.session.InMemorySessionRepository;
 import org.springframework.ai.session.SessionService;
 import org.springframework.ai.session.advisor.SessionAdvisors;
 import org.springframework.ai.vectorstore.SearchRequest;
@@ -21,10 +23,16 @@ public class AiConfig {
     private final ProductTools productTools;
     private final ChatClient.Builder builder;
     private final VectorStore vectorStore;
-    private final SessionService sessionService;
 
     @Bean
-    ChatClient chatClient() {
+    SessionService sessionService() {
+        return DefaultSessionService.builder()
+                .sessionRepository(InMemorySessionRepository.builder().build())
+                .build();
+    }
+
+    @Bean
+    ChatClient chatClient(SessionService sessionService) {
         QuestionAnswerAdvisor ragAdvisor =
                 QuestionAnswerAdvisor.builder(vectorStore)
                         .searchRequest(SearchRequest.builder()
